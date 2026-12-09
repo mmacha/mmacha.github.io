@@ -6,16 +6,31 @@ og_description: "I architect behavioral foundation models and the platforms that
 og_type: profile
 ---
   <section id="top" class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-grid">
-      <div>
-        <h1 id="hero-title">Meghanath Macha</h1>
+    <div class="hero-masthead">
+      <h1 id="hero-title">Meghanath Macha</h1>
+      <img class="portrait" src="/images/macha-240.jpg" srcset="/images/macha-240.jpg 240w, /images/macha-480.jpg 480w, /images/macha.jpg 800w" sizes="(max-width: 800px) 96px, 92px" alt="Meghanath Macha" width="240" height="240" loading="eager" fetchpriority="high">
+    </div>
+    <div class="hero-intro">
+      <div class="hero-bio">
         <div class="hero-copy">
           <p class="hero-lead">I architect behavioral foundation models and the platforms that run them in production.</p>
           <p class="hero-second">At <a href="https://www.zerotoone.ai/" target="_blank" rel="noopener noreferrer">ZeroToOne.AI</a>, I lead AI and platform. We train a spatiotemporal model on where people go and what they do online to predict visits and intent. We score billions of IDs a day. I design the inference, identity, and data systems that serve those predictions and lead the teams integrating GroundTruth and WeatherBug.</p>
         </div>
         <p class="role">Head of AI &amp; Platform, ZeroToOne.AI</p>
       </div>
-      <img class="portrait" src="/images/macha.jpg" alt="Meghanath Macha" width="800" height="800" loading="eager" fetchpriority="high">
+      <aside id="notes" class="hero-notes" aria-labelledby="notes-title">
+        <h2 id="notes-title" class="hero-notes-title">Notes</h2>
+        <ul class="hero-notes-list">
+{%- for post in site.posts limit:3 %}
+          {%- assign slug = post.url | split: '/' | last %}
+          <li class="hero-notes-row">
+            <a href="{{ post.url }}" data-track="homepage_note_click" data-track-pos="hero_notes_{{ forloop.index }}" data-track-cat="notes" data-track-slug="{{ slug }}">{{ post.title }}</a>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+          </li>
+{%- endfor %}
+        </ul>
+        <p class="hero-notes-footer"><a class="text-link" href="/notes/" data-track="all_notes_click" data-track-pos="hero_notes_footer" data-track-cat="notes">All notes <span aria-hidden="true">&rarr;</span></a></p>
+      </aside>
     </div>
   </section>
 
@@ -24,42 +39,38 @@ og_type: profile
     <div class="work-list">
       <article class="work-item"><div class="work-number">01</div><div>
         <h3>One model, many products</h3>
-        <p>We replaced single-purpose audience classifiers with a transformer-based behavioral model trained on sequences of physical and digital events. It powers <a href="https://www.groundtruth.com/article/zerotoone-ai-dynamic-intent-prediction/" target="_blank" rel="noopener noreferrer">daily predictive audiences</a> and provides a shared representation for warehouse enrichment and downstream models for churn, customer value, and next best action. A retailer can buy cheap clicks from people who never visit its stores. We <a href="/notes/2026/10/19/a-model-is-not-a-bidder/">keep bidding separate</a> so campaign incentives do not change what a visit score predicts. In March 2026, <a href="https://martech-pulse.com/text-interviews/horizon-media-evp-head-of-platform-partnerships-john-koenigsbergs-exclusive-interview-with-martech-pulse-on-predictive-ai/" target="_blank" rel="noopener noreferrer">Horizon Media reported</a> 48% greater visitation efficiency versus baseline in one pilot combining our predictions with its own audience intelligence and campaign design.</p>
-        <p>We separate GPU embedding generation from CPU audience scoring. Once the embeddings are ready, daily scoring can run without waiting for GPU capacity. Automatic promotion requires each weekly retrain to clear ranking and lift thresholds across category levels and prediction horizons. Our <a href="https://blog.platform.zerotoone.ai/blog/what-we-learned-building-our-ml-platform/" target="_blank" rel="noopener noreferrer">ML platform</a> tracks which features and datasets each model version depends on.</p>
+        <p>We replaced single-purpose audience classifiers with a transformer-based behavioral model trained on sequences of physical and digital events. It powers <a href="https://www.groundtruth.com/article/zerotoone-ai-dynamic-intent-prediction/" target="_blank" rel="noopener noreferrer" data-track="selected_work_click" data-track-pos="selected_work_01" data-track-cat="selected_work">daily predictive audiences</a> and provides a shared representation for warehouse enrichment and downstream models for churn, customer value, and next best action. A retailer can buy cheap clicks from people who never visit its stores. We <a href="/notes/2026/10/19/a-model-is-not-a-bidder/" data-track="homepage_note_click" data-track-pos="selected_work_01_inline" data-track-cat="notes" data-track-slug="a-model-is-not-a-bidder">keep bidding separate</a> so campaign incentives do not change what a visit score predicts. In March 2026, <a href="https://martech-pulse.com/text-interviews/horizon-media-evp-head-of-platform-partnerships-john-koenigsbergs-exclusive-interview-with-martech-pulse-on-predictive-ai/" target="_blank" rel="noopener noreferrer" data-track="selected_work_click" data-track-pos="selected_work_01" data-track-cat="selected_work">Horizon Media reported</a> 48% greater visitation efficiency versus baseline in one pilot combining our predictions with its own audience intelligence and campaign design.</p>
+        <p>We separate GPU embedding generation from CPU audience scoring. Once the embeddings are ready, daily scoring can run without waiting for GPU capacity. Automatic promotion requires each weekly retrain to clear ranking and lift thresholds across category levels and prediction horizons. Our <a href="https://blog.platform.zerotoone.ai/blog/what-we-learned-building-our-ml-platform/" target="_blank" rel="noopener noreferrer" data-track="selected_work_click" data-track-pos="selected_work_01" data-track-cat="selected_work">ML platform</a> tracks which features and datasets each model version depends on.</p>
+        <p class="related-note-line">Notes: <a href="/notes/2026/12/08/not-every-foundation-model-needs-language/" data-track="homepage_note_click" data-track-pos="selected_work_01_note" data-track-cat="notes" data-track-slug="not-every-foundation-model-needs-language">Not every foundation model needs language</a> &middot; <a href="/notes/2026/11/23/price-the-prediction-before-you-pick-the-model/" data-track="homepage_note_click" data-track-pos="selected_work_01_note" data-track-cat="notes" data-track-slug="price-the-prediction-before-you-pick-the-model">Price the prediction before you pick the model</a></p>
       </div></article>
       <article class="work-item"><div class="work-number">02</div><div>
         <h3>Getting AI to follow brand rules</h3>
-        <p>A draft can follow the tone of a brand prompt and still miss a required trademark symbol. At Adobe GenStudio, I built the verification layer. We encoded brand guidelines as structured rules in a knowledge graph, including where each rule applied. After generation, <a href="https://experienceleague.adobe.com/en/docs/genstudio-for-performance-marketing/user-guide/guidelines/brand-validation" target="_blank" rel="noopener noreferrer">GenStudio</a> checked the draft against those rules and showed reviewers which guideline it failed and why. They could revise the asset and rerun the check before approval. The verification layer <a href="https://news.adobe.com/news/2024/10/101424-genstudio-for-performance-marketing" target="_blank" rel="noopener noreferrer">shipped in October 2024</a> with GenStudio for Performance Marketing.</p>
+        <p>A draft can follow the tone of a brand prompt and still miss a required trademark symbol. At Adobe GenStudio, I built the verification layer. We encoded brand guidelines as structured rules in a knowledge graph, including where each rule applied. After generation, <a href="https://experienceleague.adobe.com/en/docs/genstudio-for-performance-marketing/user-guide/guidelines/brand-validation" target="_blank" rel="noopener noreferrer" data-track="selected_work_click" data-track-pos="selected_work_02" data-track-cat="selected_work">GenStudio</a> checked the draft against those rules and showed reviewers which guideline it failed and why. They could revise the asset and rerun the check before approval. The verification layer <a href="https://news.adobe.com/news/2024/10/101424-genstudio-for-performance-marketing" target="_blank" rel="noopener noreferrer" data-track="selected_work_click" data-track-pos="selected_work_02" data-track-cat="selected_work">shipped in October 2024</a> with GenStudio for Performance Marketing.</p>
+        <p class="related-note-line">Note: <a href="/notes/2026/10/12/a-brand-guideline-is-not-a-prompt/" data-track="homepage_note_click" data-track-pos="selected_work_02_note" data-track-cat="notes" data-track-slug="a-brand-guideline-is-not-a-prompt">A brand guideline is not a prompt</a></p>
       </div></article>
       <article class="work-item"><div class="work-number">03</div><div>
         <h3>Audiences you can describe and check</h3>
         <p>Custom audience requests used to sit with engineers for about two weeks. I built Audience Builder so a planner could describe who they wanted to reach and have the agent compile the brief into a typed filter specification over our model’s predictions. An answer can sound reasonable while dropping a constraint like a time window or geography. Planners can inspect and correct the filters before activation and reuse the definition. We validate the category codes and time windows in the compiled filters, then hash the definition to verify that the saved filters match the ones we sized. In GroundTruth Ads Manager, custom audiences are available within 24 hours.</p>
+        <p class="related-note-line">Note: <a href="/notes/2026/10/05/an-audience-is-not-a-model/" data-track="homepage_note_click" data-track-pos="selected_work_03_note" data-track-cat="notes" data-track-slug="an-audience-is-not-a-model">An audience is not a model</a></p>
       </div></article>
       <article class="work-item"><div class="work-number">04</div><div>
         <h3>Deciding what to buy and what to build</h3>
-        <p>Ahead of ZeroToOne.AI’s acquisition of <a href="https://www.prnewswire.com/news-releases/zerotooneai-acquires-groundtruth-to-deploy-at-scale-an-ai-driven-predictive-intelligence-platform-for-enterprise-decision-systems-302724815.html" target="_blank" rel="noopener noreferrer">GroundTruth and WeatherBug</a>, I led technical diligence on platform capabilities, the cost of rebuilding them, and overlap in data and identity systems. I now lead the integration across two live ad platforms. We moved legacy custom audiences to Audience Builder, consolidated GroundTruth’s direct audience delivery, and retired redundant compute pipelines while preserving audience IDs for live campaigns. We are also reconciling overlapping device identifiers across data sources. In <a href="https://help.groundtruth.com/hc/en-us/articles/51864249180307-Predictive-AI-Audiences-from-ZeroToOne-AI" target="_blank" rel="noopener noreferrer">GroundTruth Ads Manager</a>, we expanded the predictive catalog <a href="https://www.groundtruth.com/insight/dynamic-intent-prediction-just-got-bigger-way-bigger/" target="_blank" rel="noopener noreferrer">from 40 audiences at launch to more than 1,500</a>. Advertisers can compare those segments with standard visitation audiences in the same campaign workflow.</p>
+        <p>Ahead of ZeroToOne.AI’s acquisition of <a href="https://www.prnewswire.com/news-releases/zerotooneai-acquires-groundtruth-to-deploy-at-scale-an-ai-driven-predictive-intelligence-platform-for-enterprise-decision-systems-302724815.html" target="_blank" rel="noopener noreferrer" data-track="selected_work_click" data-track-pos="selected_work_04" data-track-cat="selected_work">GroundTruth and WeatherBug</a>, I led technical diligence on platform capabilities, the cost of rebuilding them, and overlap in data and identity systems. I now lead the integration across two live ad platforms. We moved legacy custom audiences to Audience Builder, consolidated GroundTruth’s direct audience delivery, and retired redundant compute pipelines while preserving audience IDs for live campaigns. We are also reconciling overlapping device identifiers across data sources. In <a href="https://help.groundtruth.com/hc/en-us/articles/51864249180307-Predictive-AI-Audiences-from-ZeroToOne-AI" target="_blank" rel="noopener noreferrer" data-track="selected_work_click" data-track-pos="selected_work_04" data-track-cat="selected_work">GroundTruth Ads Manager</a>, we expanded the predictive catalog <a href="https://www.groundtruth.com/insight/dynamic-intent-prediction-just-got-bigger-way-bigger/" target="_blank" rel="noopener noreferrer" data-track="selected_work_click" data-track-pos="selected_work_04" data-track-cat="selected_work">from 40 audiences at launch to more than 1,500</a>. Advertisers can compare those segments with standard visitation audiences in the same campaign workflow.</p>
       </div></article>
     </div>
   </section>
 
-  <section id="notes" class="section wrap notes-section" aria-labelledby="notes-title">
-    <div class="section-head"><div></div><div><h2 id="notes-title">Notes</h2></div></div>
+  <section id="research" class="section wrap" aria-labelledby="research-title">
+    <div class="section-head"><div></div><div><h2 id="research-title">Research</h2></div></div>
     <div class="two-col"><div></div><div>
-      <ul class="note-recent">
-{%- for post in site.posts limit:3 %}
-        {% assign thesis = post.homepage_summary | default: post.description %}
-        <li class="note-recent-row">
-          <div class="note-recent-copy">
-            <a href="{{ post.url }}">{{ post.title }}</a>
-            {% if thesis and thesis != empty %}
-            <p>{{ thesis | strip_html | escape }}</p>
-            {% endif %}
-          </div>
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-        </li>
-{%- endfor %}
-      </ul>
-      <p class="notes-bottom"><a href="/notes/">More notes</a></p>
+      <div class="research-meta"><span>10 granted patents, 15+ filed&nbsp;·</span> <span>Information Systems Research · KDD · DMKD · Management Science</span></div>
+      <div class="pub"><b><a href="https://doi.org/10.1007/s10618-018-0585-7" target="_blank" rel="noopener noreferrer" data-track="publication_click" data-track-pos="research_pub_1" data-track-cat="research">Explaining anomalies in groups with characterizing subspace rules</a></b><span>DMKD · 2018</span></div>
+      <div class="pub"><b><a href="https://doi.org/10.1287/isre.2023.1227" target="_blank" rel="noopener noreferrer" data-track="publication_click" data-track-pos="research_pub_2" data-track-cat="research">Personalized privacy preservation in consumer mobile trajectories</a></b><span>ISR · 2023</span></div>
+      <div class="pub"><b><a href="https://doi.org/10.1287/mnsc.2022.00017" target="_blank" rel="noopener noreferrer" data-track="publication_click" data-track-pos="research_pub_3" data-track-cat="research">Privacy choice during crisis</a></b><span>Management Science · 2026</span></div>
+      <div class="pub"><b><a href="https://document-intelligence.github.io/DI-2022/files/di-2022_final_12.pdf" target="_blank" rel="noopener noreferrer" data-track="publication_click" data-track-pos="research_pub_4" data-track-cat="research">Revisiting how to focus: Triplet attention for joint entity and relation extraction</a></b><span>DI @ KDD · 2022</span></div>
+      <div class="pub"><b><a href="https://patents.google.com/patent/WO2025006073A1/en" target="_blank" rel="noopener noreferrer" data-track="publication_click" data-track-pos="research_pub_5" data-track-cat="research">Modeling a user predisposition based on location data</a></b><span>Patent · ZeroToOne.AI · 2025</span></div>
+      <p class="related-note-line research-related">Notes: <a href="/notes/2026/10/26/your-synthetic-customer-should-have-a-past/" data-track="homepage_note_click" data-track-pos="research_note" data-track-cat="notes" data-track-slug="your-synthetic-customer-should-have-a-past">Your synthetic customer should have a past</a> &middot; <a href="/notes/2026/11/17/where-did-the-ml-research-go/" data-track="homepage_note_click" data-track-pos="research_note" data-track-cat="notes" data-track-slug="where-did-the-ml-research-go">Where did the ML research go?</a></p>
+      <a class="text-link research-link" href="https://scholar.google.com/citations?hl=en&amp;user=XNzyEd0AAAAJ" target="_blank" rel="noopener noreferrer" data-track="external_profile_click" data-track-pos="research_scholar" data-track-cat="external_profile">All publications on Google Scholar</a>
     </div></div>
   </section>
 
@@ -87,28 +98,15 @@ og_type: profile
     </div></div>
   </section>
 
-  <section id="research" class="section wrap" aria-labelledby="research-title">
-    <div class="section-head"><div></div><div><h2 id="research-title">Research</h2></div></div>
-    <div class="two-col"><div></div><div>
-      <div class="research-meta"><span>10 granted patents, 15+ filed&nbsp;·</span> <span>Information Systems Research · KDD · DMKD · Management Science</span></div>
-      <div class="pub"><b><a href="https://doi.org/10.1007/s10618-018-0585-7" target="_blank" rel="noopener noreferrer">Explaining anomalies in groups with characterizing subspace rules</a></b><span>DMKD · 2018</span></div>
-      <div class="pub"><b><a href="https://doi.org/10.1287/isre.2023.1227" target="_blank" rel="noopener noreferrer">Personalized privacy preservation in consumer mobile trajectories</a></b><span>ISR · 2023</span></div>
-      <div class="pub"><b><a href="https://doi.org/10.1287/mnsc.2022.00017" target="_blank" rel="noopener noreferrer">Privacy choice during crisis</a></b><span>Management Science · 2026</span></div>
-      <div class="pub"><b><a href="https://document-intelligence.github.io/DI-2022/files/di-2022_final_12.pdf" target="_blank" rel="noopener noreferrer">Revisiting how to focus: Triplet attention for joint entity and relation extraction</a></b><span>DI @ KDD · 2022</span></div>
-      <div class="pub"><b><a href="https://patents.google.com/patent/WO2025006073A1/en" target="_blank" rel="noopener noreferrer">Modeling a user predisposition based on location data</a></b><span>Patent · ZeroToOne.AI · 2025</span></div>
-      <a class="text-link research-link" href="https://scholar.google.com/citations?hl=en&amp;user=XNzyEd0AAAAJ" target="_blank" rel="noopener noreferrer">All publications on Google Scholar</a>
-    </div></div>
-  </section>
-
   <section id="contact" class="section wrap contact" aria-labelledby="contact-title">
     <div class="section-head"><div></div><div><h2 id="contact-title">Contact</h2></div></div>
     <div class="two-col"><div></div><div>
       <p class="contact-lead">Architecture advisory. Technical diligence. Speaking.</p>
       <div class="contact-links">
         <a href="mailto:meghanath.macha@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/meghanathmacha/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://scholar.google.com/citations?hl=en&amp;user=XNzyEd0AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-        <a href="https://blog.platform.zerotoone.ai/blog/" target="_blank" rel="noopener noreferrer">ZTO engineering blog</a>
+        <a href="https://www.linkedin.com/in/meghanathmacha/" target="_blank" rel="noopener noreferrer" data-track="external_profile_click" data-track-pos="contact_linkedin" data-track-cat="external_profile">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=XNzyEd0AAAAJ" target="_blank" rel="noopener noreferrer" data-track="external_profile_click" data-track-pos="contact_scholar" data-track-cat="external_profile">Google Scholar</a>
+        <a href="https://blog.platform.zerotoone.ai/blog/" target="_blank" rel="noopener noreferrer" data-track="external_profile_click" data-track-pos="contact_zto_blog" data-track-cat="external_profile">ZTO engineering blog</a>
       </div>
     </div></div>
   </section>

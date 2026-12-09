@@ -16,3 +16,15 @@ exclude:
   - investing_new.html
   - .claude
   - .gstack
+  - .agents
+  - .codex
+  - .playwright-mcp
+  - node_modules
+  - vendor
+  - .DS_Store
+  - css/.DS_Store
+  - images/.DS_Store
+  - resources/.DS_Store
+  - css/.Rhistory
+  - css/font-awesome/less
+  - css/font-awesome/scss

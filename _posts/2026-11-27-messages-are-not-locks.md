@@ -3,6 +3,9 @@ layout: post
 title: "Chat is not a control plane"
 date: 2026-11-27
 homepage_summary: I was standing in front of the TV when a deploy I’d asked a worker to hold went out.
+related:
+  - /notes/2026/11/24/why-did-checking-the-mail-take-a-billion-tokens/
+  - /notes/2026/10/23/harness-is-a-mold/
 ---
 
 I was standing in front of the TV when a deploy I’d asked a worker to hold went out. The worker got my message. It just got to it after the deploy.

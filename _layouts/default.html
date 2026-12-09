@@ -1,10 +1,16 @@
 <!doctype html>
 {%- assign url_head = page.url | slice: 0, 7 -%}
 {%- if url_head == '/notes/' -%}{%- assign is_note = true -%}{%- else -%}{%- assign is_note = false -%}{%- endif -%}
+{%- assign canonical_url = page.url | replace: 'index.html', '' | absolute_url -%}
 {%- assign notes_desc = 'Short takes by Meghanath Macha, mostly on building AI systems.' -%}
 {%- if is_note -%}
   {%- if page.title and page.title != 'Notes' -%}{%- capture doc_title -%}{{ page.title }} | Notes | Meghanath Macha{%- endcapture -%}{%- else -%}{%- assign doc_title = 'Notes | Meghanath Macha' -%}{%- endif -%}
-  {%- assign doc_desc = page.description | default: notes_desc -%}
+  {%- assign raw_desc = page.description | default: page.homepage_summary | default: page.excerpt -%}
+  {%- if raw_desc and raw_desc != empty -%}
+    {%- assign doc_desc = raw_desc | strip_html | normalize_whitespace | truncate: 160 -%}
+  {%- else -%}
+    {%- assign doc_desc = notes_desc -%}
+  {%- endif -%}
   {%- assign share_title = page.title | default: 'Notes' -%}
   {%- assign share_desc = doc_desc -%}
   {%- if page.date -%}{%- assign og_type = 'article' -%}{%- else -%}{%- assign og_type = 'website' -%}{%- endif -%}
@@ -36,19 +42,23 @@
   <title>{{ doc_title | escape }}</title>
   <meta name="description" content="{{ doc_desc | escape }}">
   <meta name="author" content="Meghanath Macha">
-  <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  <link rel="canonical" href="{{ canonical_url }}">
   <meta property="og:type" content="{{ og_type }}">
   <meta property="og:site_name" content="Meghanath Macha">
   <meta property="og:title" content="{{ share_title | escape }}">
   <meta property="og:description" content="{{ share_desc | escape }}">
-  <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  <meta property="og:url" content="{{ canonical_url }}">
   <meta property="og:image" content="{{ '/images/macha.jpg' | absolute_url }}">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Meghanath Macha">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ share_title | escape }}">
   <meta name="twitter:description" content="{{ share_desc | escape }}">
   <meta name="twitter:image" content="{{ '/images/macha.jpg' | absolute_url }}">
 {%- if page.date %}
   <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+  <meta property="article:modified_time" content="{{ page.last_modified_at | default: page.date | date_to_xmlschema }}">
   <meta property="article:author" content="https://mmacha.github.io/">
 {%- endif %}
   <link rel="icon" href="/favicon.png" type="image/png">
@@ -69,98 +79,260 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://mmacha.github.io/#person",
-    "name": "Meghanath Macha",
-    "url": "https://mmacha.github.io/",
-    "image": "https://mmacha.github.io/images/macha.jpg",
-    "jobTitle": "Head of AI & Platform",
-    "email": "mailto:meghanath.macha@gmail.com",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "ZeroToOne.AI"
-    },
-    "alumniOf": [
+    "@graph": [
       {
-        "@type": "CollegeOrUniversity",
-        "name": "Carnegie Mellon University"
+        "@type": "Person",
+        "@id": "https://mmacha.github.io/#person",
+        "name": "Meghanath Macha",
+        "url": "https://mmacha.github.io/",
+        "image": "https://mmacha.github.io/images/macha.jpg",
+        "jobTitle": "Head of AI & Platform",
+        "email": "mailto:meghanath.macha@gmail.com",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "ZeroToOne.AI",
+          "url": "https://www.zerotoone.ai/"
+        },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Carnegie Mellon University"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Indian Institute of Technology Kharagpur"
+          }
+        ],
+        "knowsAbout": [
+          "Behavioral Foundation Models",
+          "Large Behavioral Models",
+          "Human Behavior Prediction",
+          "Spatiotemporal Modeling",
+          "Sequence Modeling of Consumer Behavior",
+          "Predictive Intelligence",
+          "Applied ML Systems",
+          "ML Platforms",
+          "Knowledge Graph Grounding",
+          "AI Guardrails for Content Generation",
+          "Privacy-Preserving Machine Learning"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/meghanathmacha/",
+          "https://github.com/meghanathmacha",
+          "https://scholar.google.com/citations?hl=en&user=XNzyEd0AAAAJ"
+        ],
+        "description": "Head of AI & Platform at ZeroToOne.AI. Builds vertical foundation models of consumer behavior and the ML platforms that serve them."
       },
       {
-        "@type": "CollegeOrUniversity",
-        "name": "Indian Institute of Technology Kharagpur"
+        "@type": "WebSite",
+        "@id": "https://mmacha.github.io/#website",
+        "url": "https://mmacha.github.io/",
+        "name": "Meghanath Macha | AI & Platform",
+        "inLanguage": "en",
+        "author": { "@id": "https://mmacha.github.io/#person" },
+        "publisher": { "@id": "https://mmacha.github.io/#person" },
+        "description": "Meghanath Macha builds vertical foundation models of consumer behavior and the ML platforms that serve them. Head of AI & Platform at ZeroToOne.AI."
       }
-    ],
-    "knowsAbout": [
-        "Vertical Foundation Models",
-        "Large Behavioral Models",
-        "Spatiotemporal Modeling",
-        "Sequence Modeling of Consumer Behavior",
-        "Knowledge Graph Grounding",
-        "AI Guardrails for Content Generation",
-        "Privacy-Preserving Machine Learning",
-        "Audience Prediction",
-        "ML Platforms"
-      ],
-    "sameAs": [
-      "https://www.linkedin.com/in/meghanathmacha/",
-      "https://scholar.google.com/citations?user=XNzyEd0AAAAJ&hl=en",
-      "https://bsky.app/profile/hereismacha.bsky.social",
-      "https://blog.platform.zerotoone.ai/"
-    ],
-    "description": "Head of AI & Platform at ZeroToOne.AI. Builds vertical foundation models of consumer behavior and the ML platforms that serve them."
-  }
-  </script>
-{%- if page.url == '/' or page.url == '/index.html' %}
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "url": "https://mmacha.github.io/",
-    "name": "Meghanath Macha | Behavioral Foundation Models & ML Platforms",
-    "author": {
-      "@id": "https://mmacha.github.io/#person"
-    },
-    "description": "Personal site of Meghanath Macha, Head of AI & Platform at ZeroToOne.AI: behavioral foundation models, ML platforms, and generative AI.",
-    "publisher": {
-       "@id": "https://mmacha.github.io/#person"
-    }
-  }
-  </script>
+{%- if page.url == '/' or page.url == '/index.html' %},
+      {
+        "@type": "ProfilePage",
+        "@id": "https://mmacha.github.io/#profilepage",
+        "url": "https://mmacha.github.io/",
+        "name": {{ doc_title | jsonify }},
+        "description": {{ doc_desc | jsonify }},
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://mmacha.github.io/#website" },
+        "mainEntity": { "@id": "https://mmacha.github.io/#person" },
+        "about": { "@id": "https://mmacha.github.io/#person" }
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://mmacha.github.io/#pub-dmkd-2018",
+        "headline": "Explaining anomalies in groups with characterizing subspace rules",
+        "datePublished": "2018-08-02",
+        "url": "https://doi.org/10.1007/s10618-018-0585-7",
+        "sameAs": "https://doi.org/10.1007/s10618-018-0585-7",
+        "pageStart": "1444",
+        "pageEnd": "1480",
+        "author": [
+          { "@id": "https://mmacha.github.io/#person" },
+          { "@type": "Person", "name": "Leman Akoglu" }
+        ],
+        "isPartOf": {
+          "@type": "Periodical",
+          "name": "Data Mining and Knowledge Discovery"
+        }
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://mmacha.github.io/#pub-ecml-2018",
+        "headline": "ConOut: Contextual Outlier Detection with Multiple Contexts: Application to Ad Fraud",
+        "datePublished": "2019-01-18",
+        "url": "https://mmacha.github.io/resources/ecml_context.pdf",
+        "sameAs": "https://doi.org/10.1007/978-3-030-10925-7_9",
+        "pageStart": "139",
+        "pageEnd": "156",
+        "author": [
+          { "@id": "https://mmacha.github.io/#person" },
+          { "@type": "Person", "name": "Deepak Pai" },
+          { "@type": "Person", "name": "Leman Akoglu" }
+        ],
+        "isPartOf": {
+          "@type": "Book",
+          "name": "Machine Learning and Knowledge Discovery in Databases (ECML PKDD 2018), Lecture Notes in Computer Science"
+        }
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://mmacha.github.io/#pub-isr-2024",
+        "headline": "Personalized Privacy Preservation in Consumer Mobile Trajectories",
+        "datePublished": "2024-03",
+        "url": "https://doi.org/10.1287/isre.2023.1227",
+        "sameAs": "https://doi.org/10.1287/isre.2023.1227",
+        "pageStart": "249",
+        "pageEnd": "271",
+        "author": [
+          { "@id": "https://mmacha.github.io/#person" },
+          { "@type": "Person", "name": "Natasha Zhang Foutz" },
+          { "@type": "Person", "name": "Beibei Li" },
+          { "@type": "Person", "name": "Anindya Ghose" }
+        ],
+        "isPartOf": {
+          "@type": "Periodical",
+          "name": "Information Systems Research"
+        }
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://mmacha.github.io/#pub-mnsc-2026",
+        "headline": "Privacy Choice During Crisis",
+        "datePublished": "2026-06",
+        "url": "https://doi.org/10.1287/mnsc.2022.00017",
+        "sameAs": "https://doi.org/10.1287/mnsc.2022.00017",
+        "pageStart": "5068",
+        "pageEnd": "5082",
+        "author": [
+          { "@type": "Person", "name": "Anindya Ghose" },
+          { "@type": "Person", "name": "Beibei Li" },
+          { "@id": "https://mmacha.github.io/#person" },
+          { "@type": "Person", "name": "Chenshuo Sun" },
+          { "@type": "Person", "name": "Natasha Zhang Foutz" }
+        ],
+        "isPartOf": {
+          "@type": "Periodical",
+          "name": "Management Science"
+        }
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://mmacha.github.io/#pub-dikdd-2022",
+        "headline": "Revisiting How to Focus: Triplet Attention for Joint Entity and Relation Extraction",
+        "datePublished": "2022",
+        "url": "https://document-intelligence.github.io/DI-2022/files/di-2022_final_12.pdf",
+        "author": [
+          { "@type": "Person", "name": "Debraj Basu" },
+          { "@id": "https://mmacha.github.io/#person" },
+          { "@type": "Person", "name": "Deepak Pai" }
+        ],
+        "isPartOf": {
+          "@type": "CreativeWork",
+          "name": "Document Intelligence Workshop at KDD (DI @ KDD)"
+        }
+      }
+{%- elsif page.date %},
+      {
+        "@type": "BlogPosting",
+        "@id": "{{ canonical_url }}#article",
+        "headline": {{ page.title | jsonify }},
+        "description": {{ doc_desc | jsonify }},
+        "datePublished": "{{ page.date | date_to_xmlschema }}",
+        "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+        "url": "{{ canonical_url }}",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "{{ canonical_url }}"
+        },
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://mmacha.github.io/notes/#blog" },
+        "author": { "@id": "https://mmacha.github.io/#person" },
+        "publisher": { "@id": "https://mmacha.github.io/#person" },
+        "image": "{{ '/images/macha.jpg' | absolute_url }}"{% if page.citations and page.citations.size > 0 %},
+        "citation": [{% for c in page.citations %}
+          {
+            "@type": "CreativeWork",
+            "name": {{ c.name | jsonify }},
+            "url": {{ c.url | jsonify }}
+          }{% unless forloop.last %},{% endunless %}{% endfor %}
+        ]{% endif %}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "{{ canonical_url }}#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mmacha.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Notes",
+            "item": "https://mmacha.github.io/notes/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ page.title | jsonify }},
+            "item": "{{ canonical_url }}"
+          }
+        ]
+      }
+{%- elsif page.url == '/notes/' or page.url == '/notes/index.html' %},
+      {
+        "@type": "Blog",
+        "@id": "https://mmacha.github.io/notes/#blog",
+        "name": "Notes by Meghanath Macha",
+        "url": "{{ '/notes/' | absolute_url }}",
+        "description": {{ notes_desc | jsonify }},
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://mmacha.github.io/#website" },
+        "author": { "@id": "https://mmacha.github.io/#person" },
+        "publisher": { "@id": "https://mmacha.github.io/#person" },
+        "blogPost": [{% for post in site.posts %}{% assign post_desc = post.description | default: post.homepage_summary | default: post.excerpt | strip_html | normalize_whitespace | truncate: 160 %}
+          {
+            "@type": "BlogPosting",
+            "@id": "{{ post.url | absolute_url }}#article",
+            "headline": {{ post.title | jsonify }},
+            "description": {{ post_desc | jsonify }},
+            "url": "{{ post.url | absolute_url }}",
+            "datePublished": "{{ post.date | date_to_xmlschema }}"
+          }{% unless forloop.last %},{% endunless %}{% endfor %}
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://mmacha.github.io/notes/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mmacha.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Notes",
+            "item": "https://mmacha.github.io/notes/"
+          }
+        ]
+      }
 {%- endif %}
-{%- if page.date %}
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": {{ page.title | jsonify }},
-    "description": {{ page.description | default: '' | jsonify }},
-    "datePublished": "{{ page.date | date_to_xmlschema }}",
-    "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
-    "url": "{{ page.url | absolute_url }}",
-    "mainEntityOfPage": "{{ page.url | absolute_url }}",
-    "isPartOf": { "@id": "https://mmacha.github.io/notes/#blog" },
-    "author": { "@id": "https://mmacha.github.io/#person" },
-    "publisher": { "@id": "https://mmacha.github.io/#person" },
-    "image": "{{ '/images/macha.jpg' | absolute_url }}"
-  }
-  </script>
-{%- elsif page.url == '/notes/' or page.url == '/notes/index.html' %}
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Blog",
-    "@id": "https://mmacha.github.io/notes/#blog",
-    "name": "Notes by Meghanath Macha",
-    "url": "{{ '/notes/' | absolute_url }}",
-    "description": "{{ notes_desc }}",
-    "author": { "@id": "https://mmacha.github.io/#person" },
-    "publisher": { "@id": "https://mmacha.github.io/#person" },
-    "blogPost": [{% for post in site.posts %}
-      { "@type": "BlogPosting", "headline": {{ post.title | jsonify }}, "url": "{{ post.url | absolute_url }}", "datePublished": "{{ post.date | date_to_xmlschema }}" }{% unless forloop.last %},{% endunless %}{% endfor %}
     ]
   }
   </script>
-{%- endif %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -189,41 +361,63 @@
 <script>
   (function () {
     var btn = document.getElementById('theme-toggle');
-    if (!btn) return;
-    var order = ['system', 'light', 'dark'];
-    var names = { system: 'System', light: 'Light', dark: 'Dark' };
-    var colors = { light: '#f7f5f0', dark: '#161d1c' };
-    var metas = document.querySelectorAll('meta[name="theme-color"]');
-    function current() {
-      var t = document.documentElement.getAttribute('data-theme');
-      return t === 'light' || t === 'dark' ? t : 'system';
-    }
-    function render() {
-      var mode = current();
-      var next = order[(order.indexOf(mode) + 1) % order.length];
-      btn.textContent = 'Theme: ' + names[mode];
-      btn.setAttribute('aria-label', 'Theme: ' + names[mode] + '. Switch to ' + names[next].toLowerCase() + '.');
-    }
-    function apply(mode) {
-      var root = document.documentElement;
-      try {
-        if (mode === 'system') localStorage.removeItem('theme');
-        else localStorage.setItem('theme', mode);
-      } catch (e) {}
-      if (mode === 'system') {
-        root.removeAttribute('data-theme');
-        metas[0] && metas[0].setAttribute('content', colors.light);
-        metas[1] && metas[1].setAttribute('content', colors.dark);
-      } else {
-        root.setAttribute('data-theme', mode);
-        for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', colors[mode]);
+    if (btn) {
+      var order = ['system', 'light', 'dark'];
+      var names = { system: 'System', light: 'Light', dark: 'Dark' };
+      var colors = { light: '#f7f5f0', dark: '#161d1c' };
+      var metas = document.querySelectorAll('meta[name="theme-color"]');
+      function current() {
+        var t = document.documentElement.getAttribute('data-theme');
+        return t === 'light' || t === 'dark' ? t : 'system';
       }
+      function render() {
+        var mode = current();
+        var next = order[(order.indexOf(mode) + 1) % order.length];
+        btn.textContent = 'Theme: ' + names[mode];
+        btn.setAttribute('aria-label', 'Theme: ' + names[mode] + '. Switch to ' + names[next].toLowerCase() + '.');
+      }
+      function apply(mode) {
+        var root = document.documentElement;
+        try {
+          if (mode === 'system') localStorage.removeItem('theme');
+          else localStorage.setItem('theme', mode);
+        } catch (e) {}
+        if (mode === 'system') {
+          root.removeAttribute('data-theme');
+          metas[0] && metas[0].setAttribute('content', colors.light);
+          metas[1] && metas[1].setAttribute('content', colors.dark);
+        } else {
+          root.setAttribute('data-theme', mode);
+          for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', colors[mode]);
+        }
+        render();
+      }
+      btn.addEventListener('click', function () {
+        apply(order[(order.indexOf(current()) + 1) % order.length]);
+      });
       render();
     }
-    btn.addEventListener('click', function () {
-      apply(order[(order.indexOf(current()) + 1) % order.length]);
+
+    document.addEventListener('click', function (e) {
+      if (typeof window.gtag !== 'function') return;
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (!a) return;
+      var ev = a.getAttribute('data-track');
+      var href = a.getAttribute('href') || '';
+      if (!ev && /ResumeMacha\.pdf$/i.test(href.split('?')[0])) {
+        ev = 'resume_download';
+      }
+      if (!ev) return;
+      var params = {};
+      var slug = a.getAttribute('data-track-slug');
+      var pos = a.getAttribute('data-track-pos');
+      var cat = a.getAttribute('data-track-cat');
+      if (slug) params.note_slug = slug;
+      if (pos) params.link_position = pos;
+      if (cat) params.content_category = cat;
+      else if (ev === 'resume_download') params.content_category = 'resume';
+      window.gtag('event', ev, params);
     });
-    render();
   })();
 </script>
 </body>

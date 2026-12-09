@@ -4,6 +4,9 @@ title: Knowing more is not predicting better
 date: 2026-12-05
 homepage_summary: The dimensionality of a customer profile tells us remarkably little about its predictive power.
 description: An extra observation is worth what it removes from the uncertainty of a future outcome. A well-timed behavioral signal can beat a hundred correlated static attributes.
+related:
+  - /notes/2026/12/08/not-every-foundation-model-needs-language/
+  - /notes/2026/10/26/your-synthetic-customer-should-have-a-past/
 ---
 
 A publisher might have hundreds of attributes describing a reader. Where they live, what they read, what they buy.

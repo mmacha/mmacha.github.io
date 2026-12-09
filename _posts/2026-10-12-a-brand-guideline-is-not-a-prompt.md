@@ -2,6 +2,9 @@
 layout: post
 title: A brand guideline is not a prompt
 description: Pasting the brand book into a system prompt is hope, not compliance. Brand rules belong in a graph, checked outside the model that writes the content.
+related:
+  - /notes/2026/10/23/harness-is-a-mold/
+  - /notes/2026/11/17/where-did-the-ml-research-go/
 ---
 
 Every on-brand generation demo I've seen does the same thing. It pastes the brand book into the system prompt and hopes.

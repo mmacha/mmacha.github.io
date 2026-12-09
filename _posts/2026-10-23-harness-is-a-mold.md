@@ -3,6 +3,9 @@ layout: post
 title: The harness is a mold, not a product
 homepage_summary: Keep cognitive scaffolding replaceable, keep system boundaries hard, and use verified traces to train smaller models when volume justifies it.
 description: The wrapper around the model matters more than people admit, and it still keeps getting thrown away. Both are true, and the resolution is a mold.
+related:
+  - /notes/2026/10/12/a-brand-guideline-is-not-a-prompt/
+  - /notes/2026/11/17/where-did-the-ml-research-go/
 ---
 
 The harness crowd has one true thing and one dumb thing.

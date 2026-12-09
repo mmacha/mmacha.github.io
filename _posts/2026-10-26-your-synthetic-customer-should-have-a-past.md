@@ -3,6 +3,9 @@ layout: post
 title: Your synthetic customer should have a past
 homepage_summary: Simulating customers from observed behavior makes predictions you can check against real outcomes and past experiments.
 description: Persona agents tell you what a described person would say. A behavioral model tells you what an observed person would do, and you can check it.
+related:
+  - /notes/2026/12/08/not-every-foundation-model-needs-language/
+  - /notes/2026/11/23/price-the-prediction-before-you-pick-the-model/
 ---
 
 Ask an LLM to be a 34-year-old mom in Phoenix on a budget, then ask whether she'd switch to a new grocery delivery app. You get a thoughtful answer. Run it ten thousand times with different personas and it starts to look like market research.

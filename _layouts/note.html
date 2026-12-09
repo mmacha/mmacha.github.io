@@ -4,7 +4,7 @@ layout: default
 <div class="note-page">
 {{ content }}
 <footer class="note-footer">
-  {% if page.date %}<a href="/notes/">All notes</a>{% endif %}
+  {% if page.date %}<a href="/notes/" data-track="all_notes_click" data-track-pos="note_footer" data-track-cat="notes">All notes</a>{% endif %}
   <a href="/notes/feed.xml">RSS</a>
 </footer>
 </div>

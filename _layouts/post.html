@@ -3,8 +3,47 @@ layout: note
 ---
 <article>
 <h1>{{ page.title }}</h1>
-<p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time></p>
+<p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time> &middot; <span>Meghanath Macha</span></p>
 <div class="note-body">
 {{ content }}
 </div>
 </article>
+{%- assign has_related = false -%}
+{%- if page.related and page.related.size > 0 -%}
+  {%- assign has_related = true -%}
+{%- endif -%}
+{%- if has_related %}
+<nav class="note-related" aria-label="Related notes">
+  <p class="note-related-label">Related notes</p>
+  <ul class="note-related-list">
+  {%- for rel_url in page.related %}
+    {%- for p in site.posts %}
+      {%- if p.url == rel_url %}
+    <li class="note-related-row">
+      <a href="{{ p.url }}">{{ p.title }}</a>
+      <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time>
+    </li>
+      {%- endif %}
+    {%- endfor %}
+  {%- endfor %}
+  </ul>
+</nav>
+{%- elsif page.next or page.previous %}
+<nav class="note-related" aria-label="Adjacent notes">
+  <p class="note-related-label">More notes</p>
+  <ul class="note-related-list">
+  {%- if page.next %}
+    <li class="note-related-row">
+      <a href="{{ page.next.url }}">{{ page.next.title }}</a>
+      <span class="note-related-dir">Newer</span>
+    </li>
+  {%- endif %}
+  {%- if page.previous %}
+    <li class="note-related-row">
+      <a href="{{ page.previous.url }}">{{ page.previous.title }}</a>
+      <span class="note-related-dir">Older</span>
+    </li>
+  {%- endif %}
+  </ul>
+</nav>
+{%- endif %}

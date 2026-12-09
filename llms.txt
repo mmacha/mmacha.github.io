@@ -8,9 +8,13 @@ platforms that run them in production, including inference, identity, and data i
 
 - Website: https://mmacha.github.io/
 - LinkedIn: https://www.linkedin.com/in/meghanathmacha/
-- Google Scholar: https://scholar.google.com/citations?user=XNzyEd0AAAAJ&hl=en
+- GitHub: https://github.com/meghanathmacha
+- Google Scholar: https://scholar.google.com/citations?hl=en&user=XNzyEd0AAAAJ
+- ZTO Engineering Blog: https://blog.platform.zerotoone.ai/blog/
 - Email: meghanath.macha@gmail.com
 - Notes (personal short takes): https://mmacha.github.io/notes/
+- RSS feed: https://mmacha.github.io/notes/feed.xml
+- Sitemap: https://mmacha.github.io/sitemap.xml
 
 ## Now
 
@@ -38,13 +42,19 @@ Carnegie Mellon Ph.D. in privacy-preserving behavioral modeling. Published in IS
 Management Science. M.Sc. and B.Sc. in Mathematics and Computing from the
 Indian Institute of Technology Kharagpur.
 
+- Explaining anomalies in groups with characterizing subspace rules (DMKD, 2018): https://doi.org/10.1007/s10618-018-0585-7
+- ConOut: Contextual Outlier Detection with Multiple Contexts: Application to Ad Fraud (ECML PKDD 2018, LNCS 2019): https://mmacha.github.io/resources/ecml_context.pdf (DOI: https://doi.org/10.1007/978-3-030-10925-7_9)
+- Personalized privacy preservation in consumer mobile trajectories (ISR, 2023 / Vol. 35, 2024): https://doi.org/10.1287/isre.2023.1227
+- Privacy choice during crisis (Management Science, 2026): https://doi.org/10.1287/mnsc.2022.00017
+- Revisiting how to focus: Triplet attention for joint entity and relation extraction (DI @ KDD, 2022): https://document-intelligence.github.io/DI-2022/files/di-2022_final_12.pdf
+
 ## Patents
 
 10 granted patents, 15+ filed across behavioral ML, GenAI, and privacy. First-listed inventor on
-ZeroToOne.AI's WO2025006073 (modeling user predisposition from location data).
+ZeroToOne.AI's WO2025006073 (modeling user predisposition from location data): https://patents.google.com/patent/WO2025006073A1/en
 
 ## Notes
 
 Short takes, mostly on building AI systems: https://mmacha.github.io/notes/ (RSS: https://mmacha.github.io/notes/feed.xml)
-{% for post in site.posts %}
-- {{ post.title }} ({{ post.date | date: "%Y-%m-%d" }}): {{ post.url | absolute_url }}{% endfor %}
+{% for post in site.posts %}{% assign summary = post.description | default: post.homepage_summary | default: post.excerpt | strip_html | normalize_whitespace | truncate: 160 %}
+- {{ post.title }} ({{ post.date | date: "%Y-%m-%d" }}): {{ post.url | absolute_url }} — {{ summary }}{% endfor %}

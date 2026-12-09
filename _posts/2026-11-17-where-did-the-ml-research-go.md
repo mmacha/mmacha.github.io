@@ -3,6 +3,9 @@ layout: post
 title: "Where did the ML research go?"
 date: 2026-11-17
 homepage_summary: Training loops are becoming routine engineering; the real ML research moved into ungameable verifiers and reward integrity.
+related:
+  - /notes/2026/10/19/a-model-is-not-a-bidder/
+  - /notes/2026/10/23/harness-is-a-mold/
 ---
 
 For a decade, machine learning scaled by driving the marginal cost of a training example toward zero. Scrape more text, log more clicks, ingest more passive exhaust. Recently, a friend who builds RL environments for frontier AI labs told me a single training task now costs $1,000 to $3,000, and he expects that price to climb as models get stronger.

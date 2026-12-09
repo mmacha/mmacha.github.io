@@ -2,6 +2,9 @@
 layout: post
 title: An audience is not a model
 description: Ad-tech trains a model per audience. The audience should be a readable query over one behavioral model's predictions, not a model of its own.
+related:
+  - /notes/2026/10/19/a-model-is-not-a-bidder/
+  - /notes/2026/12/08/not-every-foundation-model-needs-language/
 ---
 
 Ad-tech has one unit of work, and it picked the wrong one.

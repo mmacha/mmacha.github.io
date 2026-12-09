@@ -4,6 +4,9 @@ title: Price the prediction before you pick the model
 date: 2026-11-23
 homepage_summary: Decide what each prediction can cost before choosing between a frontier LLM, a gradient-boosted tree, or a shared domain model.
 description: Think of a churn score as a System 1 token. Decide what each one can cost before choosing between a frontier LLM, a gradient-boosted tree, or a domain foundation model.
+related:
+  - /notes/2026/12/08/not-every-foundation-model-needs-language/
+  - /notes/2026/10/05/an-audience-is-not-a-model/
 ---
 
 Most model choices I see are made backwards. Teams pick the model first and find out what a prediction costs later.

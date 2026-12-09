@@ -2,6 +2,9 @@
 layout: post
 title: A model is not a bidder
 description: Prediction and activation are different jobs. Keep the behavioral model's output a stable score and let bidders, DSPs and audience tools consume it.
+related:
+  - /notes/2026/10/05/an-audience-is-not-a-model/
+  - /notes/2026/11/17/where-did-the-ml-research-go/
 ---
 
 Most ad-tech teams that build a good prediction model eventually try to make it bid, and that's where it stops being good.

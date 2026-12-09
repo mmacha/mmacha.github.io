@@ -4,6 +4,15 @@ title: Not every foundation model needs language
 date: 2026-12-08
 homepage_summary: A language model knows that two coffee shops are similar. A behavioral model might learn that the people who visit them behave very differently.
 description: Meta's GEM and LLaTTE borrow the architecture and scaling of language models without language. Behavioral sequences hold structure that words can't describe.
+related:
+  - /notes/2026/10/26/your-synthetic-customer-should-have-a-past/
+  - /notes/2026/10/05/an-audience-is-not-a-model/
+  - /notes/2026/11/23/price-the-prediction-before-you-pick-the-model/
+citations:
+  - name: "Generative Ads Model (GEM): Scaling Frontier Ads AI"
+    url: "https://engineering.fb.com/2026/10/13/ml-applications/generative-ads-model-gem-scaling-frontier-ads-ai/"
+  - name: "LLaTTE (arXiv:2601.20083)"
+    url: "https://arxiv.org/abs/2601.20083"
 ---
 
 A language model knows that two coffee shops are similar. A behavioral model might learn that the people who visit them behave very differently.

@@ -3,6 +3,9 @@ layout: post
 title: "Why did checking the mail take a billion tokens?"
 date: 2026-11-24
 homepage_summary: Four agents spent 1.1 billion tokens watching mailboxes. A file-change event could have told them when a reply needed a decision.
+related:
+  - /notes/2026/11/27/messages-are-not-locks/
+  - /notes/2026/10/23/harness-is-a-mold/
 ---
 
 I gave three coding agents Markdown mailboxes and spent two weeks building Jarvis, one interface for the TV, lights, cameras, and music in our house. The logs came to 28.5 billion tokens. Four watcher agents burned 1.1 billion of them just checking whether the others had replied. The coordinator burned another 3.1 billion in a single session.

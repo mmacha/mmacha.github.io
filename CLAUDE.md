@@ -102,4 +102,4 @@ The site is automatically deployed via GitHub Pages when changes are pushed to t
 
 - GA4: `G-8M2DJ91XGL` in `_layouts/default.html` and `investing.html` (no legacy `UA-` tag)
 - Inline delegated click listener in `_layouts/default.html` emits custom events via `gtag` using `data-track`, `data-track-pos`, `data-track-cat`, and `data-track-slug` attributes: `homepage_note_click`, `all_notes_click`, `publication_click`, `selected_work_click`, `external_profile_click`, `resume_download` (params: `note_slug`, `link_position`, `content_category`; no PII or query strings)
-- Legacy non-editorial pages (`lifestyle.html`, `weekday_topics.html`, `weekend_topics.html`, `resources/*.html`) carry `<meta name="robots" content="noindex, follow">` and are excluded from `sitemap.xml`
+- Legacy non-editorial pages (`investing.html`, `lifestyle.html`, `weekday_topics.html`, `weekend_topics.html`, `resources/*.html`) carry `<meta name="robots" content="noindex, follow">` and are excluded from `sitemap.xml`

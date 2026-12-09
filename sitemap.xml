@@ -12,9 +12,6 @@ sitemap: false
     <loc>{{ '/notes/' | absolute_url }}</loc>
     <lastmod>{% if site.posts.first %}{{ site.posts.first.date | date: "%Y-%m-%d" }}{% else %}{{ site.time | date: "%Y-%m-%d" }}{% endif %}</lastmod>
   </url>
-  <url>
-    <loc>{{ '/investing.html' | absolute_url }}</loc>
-  </url>
 {% for post in site.posts %}  <url>
     <loc>{{ post.url | absolute_url }}</loc>
     <lastmod>{{ post.last_modified_at | default: post.date | date: "%Y-%m-%d" }}</lastmod>

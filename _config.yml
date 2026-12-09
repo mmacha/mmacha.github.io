@@ -26,3 +26,5 @@ exclude:
   - images/.DS_Store
   - resources/.DS_Store
   - css/.Rhistory
+  - css/font-awesome/less
+  - css/font-awesome/scss

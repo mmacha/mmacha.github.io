@@ -60,9 +60,9 @@ The site is automatically deployed via GitHub Pages when changes are pushed to t
 
 ## Key Features
 
-1. **Responsive Design**: Editorial layout (192px left gutter grid) collapsing to one column under 800px
+1. **Responsive Design**: Two-column 60/40 hero intro (bio left, 3 latest Notes right, top-aligned with the bio's first line) collapsing to one column under 800px (notes below bio, above Selected work); editorial 192px left gutter grid for sections below. Section order: Hero (bio + notes) -> Selected work -> Research -> About -> Background -> Contact.
 2. **Theme Control**: one text button in the header nav cycling System -> Light -> Dark; stores `localStorage.theme` (`light`/`dark`, removed for System) and applies `data-theme` on `<html>` via a pre-paint script; `theme-color` metas follow
-3. **Notes**: homepage lists the 3 latest `site.posts`; `/notes/` lists all; RSS at `/notes/feed.xml`; BlogPosting/Blog JSON-LD emitted by default.html
+3. **Notes**: hero right column lists the 3 latest `site.posts`; `/notes/` lists all; RSS at `/notes/feed.xml`; unified `@graph` JSON-LD (`Person`, `WebSite`, `ProfilePage`, `ScholarlyArticle`, `Blog`, `BlogPosting`, `BreadcrumbList`) emitted by `_layouts/default.html`. Publishing a new note requires only adding one file in `_posts/`.
 4. **Interactive Visualizations**: pyLDAvis integration for topic modeling results
 5. **Technical Diligence Services**: Dedicated investing page with Calendly integration
 6. **Resource Downloads**: Direct links to research papers, resume, and investment documents
@@ -71,6 +71,15 @@ The site is automatically deployed via GitHub Pages when changes are pushed to t
 
 ## Content Management
 
+- **Notes**: Add a Markdown file to `_posts/YYYY-MM-DD-slug.md`. Permalink (`/notes/:year/:month/:day/:title/`), canonical, OG/Twitter, JSON-LD, sitemap, RSS feed, `llms.txt`, and homepage top-3 list all update automatically. Supported front-matter fields:
+  - `layout: post` (required)
+  - `title:` (required) — page `<h1>`, `<title>`, OG/Twitter title, JSON-LD `headline`
+  - `date:` (optional if in filename) — visible `<time datetime>`, `article:published_time`, JSON-LD `datePublished`
+  - `description:` (recommended) — meta/OG/Twitter/JSON-LD description; falls back automatically to `homepage_summary`, then stripped post `excerpt` (truncated to 160 chars)
+  - `homepage_summary:` (optional) — concise thesis used as fallback description and in `llms.txt`
+  - `last_modified_at:` (optional) — sets `article:modified_time`, JSON-LD `dateModified`, and sitemap `<lastmod>`
+  - `related:` (optional) — YAML list of canonical note URLs (`/notes/YYYY/MM/DD/slug/`) rendered as a text-only related-notes block at the bottom of the note; omits fallback to adjacent newer/older posts when present
+  - `citations:` (optional) — YAML list of `{ name, url }` primary-source references emitted as Schema.org `BlogPosting.citation`
 - **Profile Information**: Edit `index.html` for personal details and bio; head/meta/JSON-LD live in `_layouts/default.html`
 - **Investment Services**: Edit `investing.html` for technical diligence offerings
 - **Research Papers**: Add PDFs to `/resources/` directory
@@ -91,5 +100,6 @@ The site is automatically deployed via GitHub Pages when changes are pushed to t
 
 ## Analytics Configuration
 
-- GA4: `G-8M2DJ91XGL` (default layout)
-- Legacy `UA-105631264-1` may remain on old standalone pages only
+- GA4: `G-8M2DJ91XGL` in `_layouts/default.html` and `investing.html` (no legacy `UA-` tag)
+- Inline delegated click listener in `_layouts/default.html` emits custom events via `gtag` using `data-track`, `data-track-pos`, `data-track-cat`, and `data-track-slug` attributes: `homepage_note_click`, `all_notes_click`, `publication_click`, `selected_work_click`, `external_profile_click`, `resume_download` (params: `note_slug`, `link_position`, `content_category`; no PII or query strings)
+- Legacy non-editorial pages (`lifestyle.html`, `weekday_topics.html`, `weekend_topics.html`, `resources/*.html`) carry `<meta name="robots" content="noindex, follow">` and are excluded from `sitemap.xml`

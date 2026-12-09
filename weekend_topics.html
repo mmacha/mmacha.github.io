@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, follow">
 <title>Weekend Lifestyle Topics | Meghanath Macha</title>
-<link rel="stylesheet" type="text/css" href="https://cdn.rawgit.com/bmabey/pyLDAvis/files/ldavis.v1.0.0.css">
+<link rel="stylesheet" type="text/css" href="/css/vendor/ldavis.v1.0.0.css">
 </head>
 <body>
 
@@ -31,17 +31,17 @@ if(typeof(LDAvis) !== "undefined"){
    }(LDAvis);
 }else if(typeof define === "function" && define.amd){
    // require.js is available: use it to load d3/LDAvis
-   require.config({paths: {d3: "https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min"}});
+   require.config({paths: {d3: "/js/vendor/d3.v3.5.5.min"}});
    require(["d3"], function(d3){
       window.d3 = d3;
-      LDAvis_load_lib("https://cdn.rawgit.com/bmabey/pyLDAvis/files/ldavis.v1.0.0.js", function(){
+      LDAvis_load_lib("/js/vendor/ldavis.v1.0.0.js", function(){
         new LDAvis("#" + "ldavis_el1341226274635674247136236282", ldavis_el1341226274635674247136236282_data);
       });
     });
 }else{
     // require.js not available: dynamically load d3 & LDAvis
-    LDAvis_load_lib("https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js", function(){
-         LDAvis_load_lib("https://cdn.rawgit.com/bmabey/pyLDAvis/files/ldavis.v1.0.0.js", function(){
+    LDAvis_load_lib("/js/vendor/d3.v3.5.5.min.js", function(){
+         LDAvis_load_lib("/js/vendor/ldavis.v1.0.0.js", function(){
                  new LDAvis("#" + "ldavis_el1341226274635674247136236282", ldavis_el1341226274635674247136236282_data);
             })
          });

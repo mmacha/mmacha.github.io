@@ -42,6 +42,9 @@
   <title>{{ doc_title | escape }}</title>
   <meta name="description" content="{{ doc_desc | escape }}">
   <meta name="author" content="Meghanath Macha">
+{%- if page.robots %}
+  <meta name="robots" content="{{ page.robots | escape }}">
+{%- endif %}
   <link rel="canonical" href="{{ canonical_url }}">
   <meta property="og:type" content="{{ og_type }}">
   <meta property="og:site_name" content="Meghanath Macha">

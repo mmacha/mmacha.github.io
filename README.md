@@ -7,7 +7,7 @@ Static Jekyll site for [mmacha.github.io](https://mmacha.github.io), deployed by
 - `fonts/newsreader-*.woff2` — self-hosted Newsreader (SIL OFL), latin subset
 - `index.html` — homepage with two-column hero (bio + 3 latest Notes), Selected work, Research, About, Background, and Contact. Recent Notes are generated from `site.posts`.
 - `notes/`, `_posts/`, `_layouts/note.html`, `_layouts/post.html` — the Notes section (publishing a note requires only adding one file under `_posts/`; sitemap, RSS feed, `llms.txt`, JSON-LD, and metadata update automatically)
-- `investing.html` — concise, noindex technical diligence page using the shared layout
+- `investing.html` — personal angel investing page using the shared layout and `noindex`
 - `lifestyle.html`, topic pages — older standalone pages using legacy assets
 - `resources/` — papers, resume, and other PDFs
 
